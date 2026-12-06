@@ -1,0 +1,12 @@
+UPDATE products SET image_url = 'http://localhost:8080/images/phone-x1.png' WHERE name = 'Lumière Phone X1';
+UPDATE products SET image_url = 'http://localhost:8080/images/phone-x1-lite.png' WHERE name = 'Lumière Phone X1 Lite';
+UPDATE products SET image_url = 'http://localhost:8080/images/phone-mini.png' WHERE name = 'Lumière Phone Mini';
+UPDATE products SET image_url = 'http://localhost:8080/images/book-14.png' WHERE name = 'Lumière Book 14';
+UPDATE products SET image_url = 'http://localhost:8080/images/book-16-pro.png' WHERE name = 'Lumière Book 16 Pro';
+UPDATE products SET image_url = 'http://localhost:8080/images/buds.png' WHERE name = 'Lumière Buds';
+UPDATE products SET image_url = 'http://localhost:8080/images/over-ear.png' WHERE name = 'Lumière Over-Ear';
+UPDATE products SET image_url = 'http://localhost:8080/images/speaker-go.png' WHERE name = 'Lumière Speaker Go';
+UPDATE products SET image_url = 'http://localhost:8080/images/tab.png' WHERE name = 'Lumière Tab';
+UPDATE products SET image_url = 'http://localhost:8080/images/tab-lite.png' WHERE name = 'Lumière Tab Lite';
+UPDATE products SET image_url = 'http://localhost:8080/images/watch-s.png' WHERE name = 'Lumière Watch S';
+UPDATE products SET image_url = 'http://localhost:8080/images/watch-active.png' WHERE name = 'Lumière Watch Active';

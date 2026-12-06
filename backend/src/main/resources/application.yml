@@ -1,0 +1,24 @@
+spring:
+  mvc:
+    contentnegotiation:
+      favor-parameter: true
+      media-types:
+        json: application/json
+  application:
+    name: lumieretech-server
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/lumieretech}
+    username: ${DB_USER:lumiere}
+    password: ${DB_PASSWORD:lumiere}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+
+server:
+  port: ${PORT:8080}
+
+lumiere:
+  admin-key: ${ADMIN_KEY:dev-admin-key}

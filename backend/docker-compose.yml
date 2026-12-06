@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: lumieretech-db
+    environment:
+      POSTGRES_DB: lumieretech
+      POSTGRES_USER: lumiere
+      POSTGRES_PASSWORD: lumiere
+    ports:
+      - "5432:5432"
+    volumes:
+      - lumiere-pgdata:/var/lib/postgresql/data
+
+volumes:
+  lumiere-pgdata:
