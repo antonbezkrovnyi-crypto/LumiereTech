@@ -38,12 +38,10 @@ class OrderService(
             return CreateOrderResult(it.toDto(), created = false)
         }
 
-        // Кількості за парою «товар + варіант»: однакові позиції об'єднуються.
         val wanted: Map<LineKey, Int> = req.items
             .groupingBy { LineKey(it.productId, it.variantId) }
             .fold(0) { acc, item -> acc + item.quantity }
 
-        // Спершу блокуємо товари, потім варіанти, завжди за зростанням id (без взаємних блокувань).
         val productIds = wanted.keys.map { it.productId }.toSet()
         val lockedProducts = products.lockAllByIdIn(productIds.sorted()).associateBy { it.id!! }
         val missing = productIds - lockedProducts.keys
@@ -91,7 +89,7 @@ class OrderService(
             }
 
             variant?.let { it.stock -= quantity }
-            product.stock -= quantity // загальний залишок товару = сума залишків його варіантів
+            product.stock -= quantity 
             total = total.add(unitPrice.multiply(BigDecimal(quantity)))
             order.items.add(
                 OrderItem(
@@ -118,7 +116,6 @@ class OrderService(
             throw ApiException(HttpStatus.CONFLICT, "Статус завершеного замовлення змінити не можна")
         }
         if (newStatus == OrderStatus.CANCELLED) {
-            // Скасування повертає товари на склад: і загальний залишок, і залишок варіанта.
             val lockedProducts = products.lockAllByIdIn(order.items.map { it.product.id!! }.sorted())
                 .associateBy { it.id!! }
             val variantIds = order.items.mapNotNull { it.variant?.id }.sorted()
