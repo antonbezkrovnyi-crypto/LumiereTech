@@ -47,7 +47,6 @@ class FcmPushService(
                 messaging.send(message)
             } catch (e: FirebaseMessagingException) {
                 if (e.messagingErrorCode == MessagingErrorCode.UNREGISTERED) {
-                    // застосунок видалено або токен застарів: прибираємо його
                     deviceService.unregister(userId, device.token)
                     log.info("Токен більше не діє, видалено: {}…", device.token.take(12))
                 } else {
