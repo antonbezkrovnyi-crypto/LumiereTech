@@ -10,7 +10,6 @@ class CartRepository(private val dao: CartDao) {
 
     val items: Flow<List<CartItemEntity>> = dao.observeAll()
 
-    /** Додає одну одиницю товару (з вибраним варіантом, якщо він є). false — досягнуто залишку на складі. */
     suspend fun add(product: ProductDto, variant: VariantDto? = null): Boolean {
         val variantId = variant?.id ?: 0L
         val stock = variant?.stock ?: product.stock
